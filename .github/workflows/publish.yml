@@ -1,0 +1,30 @@
+# Publishes to pub.dev. Push a tag such as v1.0.1 with the same version as pubspec.yaml.
+# No keys are stored: pub.dev trusts this repository and tags like v{{version}}.
+name: publish
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dart-lang/setup-dart@v1
+      - name: The tag has the version of the package
+        run: |
+          grep -qx "version: ${GITHUB_REF_NAME#v}" pubspec.yaml
+      - run: dart pub get && dart analyze --fatal-infos && dart test
+
+  publish:
+    needs: test
+    permissions:
+      contents: read
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      use-flutter: false

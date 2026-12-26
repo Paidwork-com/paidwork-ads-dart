@@ -1,0 +1,25 @@
+name: paidwork_ads
+description: Client for the Paidwork Ads API. Create campaigns where people visit your site, sign up, install your app or answer a question, and read the results.
+version: 1.0.0
+homepage: https://ads.paidwork.com/developers
+repository: https://github.com/Paidwork-com/paidwork-ads-dart
+issue_tracker: https://github.com/Paidwork-com/paidwork-ads-dart/issues
+topics:
+  - ads
+  - marketing
+  - crowdsourcing
+  - api
+screenshots:
+  - description: Paidwork logo.
+    path: doc/logo.png
+
+environment:
+  sdk: ^3.4.0
+
+dependencies:
+  crypto: ^3.0.3
+  http: ^1.2.0
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0
