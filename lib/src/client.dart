@@ -125,7 +125,9 @@ class PaidworkAds {
   /// Creates a campaign where people compare two answers or pick a label. It starts in review.
   ///
   /// [template] is `pairwise` (units with `prompt`, `response_a` and `response_b`) or `classification` (units with
-  /// `prompt` and `choices`). Amounts are US dollars as text, for example `0.10`.
+  /// `prompt` and `choices`). A unit can have a picture above the question (`image_url`), and in `pairwise` the answers
+  /// can be pictures (`response_a_image_url`, `response_b_image_url`): public addresses of JPG, PNG, WebP or GIF files.
+  /// Amounts are US dollars as text, for example `0.10`.
   Future<PaidworkAdsCampaign> createTaskCampaign({
     required String template,
     required String title,
@@ -220,6 +222,7 @@ class PaidworkAds {
 
   /// Asks [people] (1-20) one question with 2 to 6 [options]. Every accepted answer costs [rewardUsd].
   ///
+  /// [imageUrl] is a picture shown above the question: a public address of a JPG, PNG, WebP or GIF up to 10 MB.
   /// People need minutes to hours: read the answer later with [question].
   Future<PaidworkAdsQuestion> ask(
     String question,
@@ -227,6 +230,7 @@ class PaidworkAds {
     int people = 3,
     String rewardUsd = '0.10',
     String? context,
+    String? imageUrl,
     int? deadlineMinutes,
     List<String>? countries,
     List<String>? languages,
@@ -242,6 +246,7 @@ class PaidworkAds {
             'people': people,
             'reward_usd': rewardUsd,
             if (context != null) 'context': context,
+            if (imageUrl != null) 'image_url': imageUrl,
             if (deadlineMinutes != null) 'deadline_minutes': deadlineMinutes,
             if (countries != null) 'countries': countries,
             if (languages != null) 'languages': languages,

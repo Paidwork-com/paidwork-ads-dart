@@ -159,11 +159,17 @@ void main() {
 
     final open = await ads({
       'ask': {'id': 'q', 'status': 'open'},
-    }).ask('Which one?', ['A', 'B'], people: 5);
+    }).ask(
+      'Which one?',
+      ['A', 'B'],
+      people: 5,
+      imageUrl: 'https://example.com/a.jpg',
+    );
     expect(open.answer, isNull);
     expect(open.agreed, isFalse);
     expect(open.agreementPercent, 0);
     expect(body()['people'], 5);
+    expect(body()['image_url'], 'https://example.com/a.jpg');
     expect(body()['reward_usd'], '0.10');
   });
 

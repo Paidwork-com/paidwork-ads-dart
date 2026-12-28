@@ -60,6 +60,8 @@ final result = await ads.question(question.id);
 print('${result.answer} (${result.agreementPercent}%)');
 ```
 
+Add `imageUrl` with a public address to show a picture above the question.
+
 ## Check a webhook
 
 ```dart
